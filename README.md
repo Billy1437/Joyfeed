@@ -1,6 +1,20 @@
 # Joyfeed
 
-A social media app where posts disappear after 24 hours. Built with React Native (Expo) and Supabase.
+Joyfeed is a React Native photo feed with one active post per person. A new photo replaces the last one, and each post leaves the feed after 24 hours.
+
+[Try the browser demo](https://stackblitz.com/github/Billy1437/Joyfeed/tree/main/docs/preview?view=preview) · [Read the feed logic](./src/app/hooks/usePosts.tsx) · [Run the mobile app](#getting-started)
+
+![Login and feed previews with sample Bagan artwork](./docs/joyfeed.jpg)
+
+*UI previews rendered from the app components with sample data. The [browser demo](./docs/preview) simulates posting, replacement and expiry without a Supabase account. You can also open `docs/preview/index.html` locally.*
+
+## How the feed works
+
+- **Publish** — The app deactivates the author's existing post, uploads the new image and records an expiry time 24 hours ahead.
+- **Read** — The feed requests active posts whose expiry time is still in the future, newest first.
+- **Expire** — Expired posts are filtered out when the feed loads. This does not delete stored images.
+
+The sample artwork comes from [Lil-Gen](https://github.com/Billy1437/Lil-Gen-Text-To-Image-Generator).
 
 ## Features
 
@@ -30,7 +44,6 @@ src/
 │   ├── hooks/           # Custom hooks (usePosts)
 │   ├── _layout.tsx      # Root layout with auth routing
 │   └── index.tsx        # Entry redirect
-├── components/          # Reusable components
 ├── context/
 │   └── AuthContext.tsx   # Auth state management
 └── lib/
@@ -67,7 +80,7 @@ npm install
 # Run on iOS
 npx expo run:ios
 
-# Run on Android
+# Or run on Android
 npx expo run:android
 ```
 

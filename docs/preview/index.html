@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joyfeed · 24-hour feed demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ef;color:#171719;font:16px/1.45 system-ui,sans-serif}
+main{max-width:860px;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:auto;gap:44px;min-height:100vh;padding:28px}
+h1{font-size:46px;letter-spacing:-2px;margin:4px 0 0}
+p{margin:10px 0 20px}
+small{font-size:13px;color:#565456}
+button{font:inherit;border:1px solid #222;border-radius:12px;padding:11px 14px;cursor:pointer;background:white;color:#141414}
+button:first-child{background:#111;color:white}
+button:disabled{opacity:.45;cursor:default}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+article{background:white;overflow:hidden;border-radius:20px;box-shadow:0 8px 40px #0001}
+header{display:flex;align-items:center;gap:12px;padding:16px}
+header b{display:grid;place-items:center;border-radius:100%;width:40px;height:40px;background:#eee}
+header span{margin-left:auto;color:white;background:black;border-radius:20px;padding:6px 12px;font-size:12px}
+#photo{aspect-ratio:1;background-image:url("bagan.jpg");background-size:200%}
+footer{padding:16px}
+#empty{padding:60px 15px;text-align:center}
+#status{display:block;font-size:14px;min-height:45px}
+@media(max-width:680px){main{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:440px;padding:18px}h1{font-size:34px}nav{margin:12px 0}#status{min-height:20px}}
+</style>
+<main>
+<section>
+<small>INTERACTIVE DEMO &nbsp; / &nbsp; SAMPLE DATA</small>
+<h1>Joyfeed</h1>
+<p>One photo at a time. Replace it or advance the clock to see what happens after 24 hours.</p>
+<nav><button id="replace">Replace photo</button><button id="advance">+6 hours</button><button id="reset">Reset</button></nav>
+<output id="status" aria-live="polite"></output>
+<small>This demo runs in your browser. It uses artwork from <a href="https://github.com/Billy1437/Lil-Gen-Text-To-Image-Generator">Lil-Gen</a> and stores no personal data.</small>
+</section>
+<article>
+<div id="post">
+<header><b>Y</b><div><strong>You</strong><br><small id="age"></small></div><span id="left"></span></header>
+<div role="img" aria-label="A generated view of Bagan temples" id="photo"></div>
+<footer id="caption"></footer>
+</div>
+<div hidden id="empty">Your post expired. Share another photo to start a new day.</div>
+</article>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+let hours = 0, picture = 0
+function show(message) {
+  const expired = hours >= 24
+  byId('post').hidden = expired
+  byId('empty').hidden = !expired
+  byId('advance').disabled = expired
+  byId('replace').textContent = expired ? 'Share photo' : 'Replace photo'
+  byId('left').textContent = (24-hours)+'h left'
+  byId('age').textContent = hours ? hours+'h ago' : 'Just now'
+  byId('photo').style.backgroundPosition=['0% 0%','100% 0%','0% 100%','100% 100%'][picture]
+  byId('caption').textContent = ['Morning mist, Bagan','Above the trees','Last light on the temple','A view across the valley'][picture]
+  byId('status').textContent = message
+}
+byId('advance').onclick = () => {hours+=6;show(hours===24?'No active post.':hours+' hours since posting.')}
+byId('replace').onclick = () => {const old=hours;picture=(picture+1)%4;hours=0;show(old===24?'New photo posted.':'Previous photo replaced. The clock restarts.')}
+byId('reset').onclick = () => {hours=picture=0;show('One active post.')}
+show('One active post.')
+</script>
+</html>

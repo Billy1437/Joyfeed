@@ -1,0 +1,1 @@
+{"name":"joyfeed-preview","version":"1.0.0","private":true,"scripts":{"start":"node serve.cjs"},"stackblitz":{"startCommand":"npm start"}}
