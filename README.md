@@ -2,7 +2,7 @@
 
 Joyfeed is a React Native photo feed with one active post per person. A new photo replaces the last one, and each post leaves the feed after 24 hours.
 
-[Try the browser demo](https://stackblitz.com/github/Billy1437/Joyfeed/tree/main/docs/preview?view=preview) · [Read the feed logic](./src/app/hooks/usePosts.tsx) · [Run the mobile app](#getting-started)
+[Try the browser demo](https://rawcdn.githack.com/Billy1437/Joyfeed/a61fdd5efe80406b1a5692e03fcd6447da2d0f61/docs/preview/index.html) · [Read the feed logic](./src/app/hooks/usePosts.tsx) · [Run the mobile app](#getting-started)
 
 ![Login and feed previews with sample Bagan artwork](./docs/joyfeed.jpg)
 
